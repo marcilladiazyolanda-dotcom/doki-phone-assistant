@@ -45,12 +45,14 @@ Work on a more natural speaking style (prompt, pacing, and mid-call behaviour) h
 
 Some turns need more than a spoken reflex: looking up a fact, comparing two appointment slots, deciding whether a request is allowed. Doki can send that work to an xAI reasoning model.
 
-On the live path, that consult is **blocking**: the voice turn waits, which can leave a gap of several seconds. A proposed design, measured only on a small text bench, is:
+On the live path, that consult is **blocking**: the voice turn waits, which can leave a gap of several seconds. A proposed design, still under evaluation and not applied on the live path, is:
 
 1. Speak a short bridge phrase immediately.
 2. Run the consult in the background, and keep listening to the caller.
-3. When the result arrives, wait until nobody is talking, then apply a **context guard**: if the question is still live, say the answer in one sentence; if the caller changed the subject or already resolved it, do not read the stale result out.
-4. Only one consult is in flight at a time; a newer one cancels the previous.
+3. When the result arrives, wait until nobody is talking, then apply a **context guard**: if the question is still live, say the answer in one sentence; if the caller changed the subject or already resolved it, do not read the stale result out. The guard runs as response instructions, never as a caller turn.
+4. Only one consult is in flight at a time; a newer one cancels the previous. If the call ends, the consult is cancelled and nothing further is spoken.
+
+No timing or success-rate figures are claimed for this design yet.
 
 An illustrative sketch is in [`../examples/context_guard.py`](../examples/context_guard.py). It is not the production session code.
 

@@ -1,6 +1,6 @@
 # Secret scan
 
-Scan of this presentation repository, run locally on 2026-12-05 18:18 CET. Nothing was pushed.
+Scan of this presentation repository, run locally on 2026-12-05 18:21 CET. Nothing was pushed.
 
 ## Tools
 
@@ -15,7 +15,7 @@ Command:
 gitleaks dir . --no-banner
 ```
 
-Result: **no leaks found**. About 45 KB scanned.
+Result: **no leaks found**. About 49.5 KB scanned.
 
 ## Additional pass
 
@@ -31,10 +31,11 @@ Patterns and literals checked across every file in the tree (except `.git`):
 - overlay-network host names and product names that must stay out of a public presentation
 - Spanish DNI-like tokens (8 digits and a letter)
 - personal email patterns
+- `role=system` and “tagged user item” (a mechanism that must not appear in this presentation)
 
 A known production telephone number, read only from a private working copy and never written here, was also searched for. It is **absent**.
 
-Result: **no matches**.
+Result: the only matches for the literals `ntfy` and the internal path names are the lines in this file that list what was searched. No other file matched. **no secrets found.**
 
 ## Notes
 

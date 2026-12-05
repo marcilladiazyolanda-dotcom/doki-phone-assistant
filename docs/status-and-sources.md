@@ -2,7 +2,7 @@
 
 This page is the audit trail for public claims. If a sentence in the README is specific, it should be traceable to a file under `evidence/` or to a public document linked here.
 
-Derived on 5 December 2026 from hashed working copies used to build the Grok for Builders demo (application text v6, lab battery of 1 December 2026, call metadata of 10 November 2026, a rules-based notice of 19 November 2026, the owner-app contract, and a 5 December 2026 voice-and-consult study). Raw recordings, raw transcripts, and unsanitized metadata are **not** copied into this repository.
+Derived on 5 December 2026 from hashed working copies used to build the Grok for Builders demo (application text v6, lab battery of 1 December 2026, call metadata of 10 November 2026, a rules-based notice of 19 November 2026, and the owner-app contract). The mid-call consult design is described without timing figures. Raw recordings, raw transcripts, and unsanitized metadata are **not** copied into this repository.
 
 ## Working today
 
@@ -11,7 +11,12 @@ Derived on 5 December 2026 from hashed working copies used to build the Grok for
 | Real inbound and outbound calls on a +34 number, Grok realtime voice over SIP | Evidenced by two recorded calls on 10 November 2026 (inbound greeting; outbound echo-test). The number itself is not published. | [evidence/real_calls_20261110.md](../evidence/real_calls_20261110.md) |
 | AI disclosure in the first inbound sentence | Verbatim opening line of that inbound recording | same |
 | Rules-based post-call notice, no model, no model cost | Notice of 19 November 2026 | [evidence/postcall_notice_20261119.md](../evidence/postcall_notice_20261119.md) |
-| Memory per contact, implemented and tested in simulation | Lab scene in the demo, from a 1 December 2026 text run; not shown on a real call | [evidence/lab_battery_20261201.md](../evidence/lab_battery_20261201.md), [evidence/application_text.md](../evidence/application_text.md) |
+
+## Tested in simulation
+
+| Claim | Status | Source in this repository |
+| --- | --- | --- |
+| Memory per contact, implemented and tested in simulation | Lab scene in the demo, from a 1 December 2026 text run; not shown on a real call, and not listed as already working | [evidence/lab_battery_20261201.md](../evidence/lab_battery_20261201.md), [evidence/application_text.md](../evidence/application_text.md) |
 
 ## In progress, proposed, or simulated
 
@@ -19,7 +24,7 @@ Derived on 5 December 2026 from hashed working copies used to build the Grok for
 | --- | --- | --- |
 | Owner PWA with live cards and mid-call questions | App and contract exist; mid-call video scene is scripted; live adapter not connected to the call engine | [evidence/owner_app_card_ttl.md](../evidence/owner_app_card_ttl.md), [evidence/application_text.md](../evidence/application_text.md) |
 | Inbound receiver fully on a cloud VM | Rehearsal still pending; not claimed as already running | [evidence/application_text.md](../evidence/application_text.md) |
-| Parallel mid-call consult with a context guard | Designed and measured on a text bench (N = 3). Not applied on the live path, which still blocks. | [evidence/parallel_consult_20261205.md](../evidence/parallel_consult_20261205.md) |
+| Parallel mid-call consult with a context guard | Design under evaluation; no timing or success-rate figures are claimed. Not applied on the live path, which still blocks. | [evidence/parallel_consult_20261205.md](../evidence/parallel_consult_20261205.md) |
 | End-to-end HD audio (G.722) | xAI SIP documents G.722; the current trunk's official codec lists do not. Not claimed. | [docs/architecture.md](architecture.md) |
 | Spoken post-call summary in the demo | Simulated (synthesized voice reading a scripted clinic summary) | [evidence/application_text.md](../evidence/application_text.md) |
 

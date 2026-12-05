@@ -15,13 +15,16 @@ Doki is built to take those calls in the owner's name, stay within what it is al
 - **Real inbound and outbound calls** on a +34 number, using Grok realtime voice over SIP.
 - **An AI disclosure in the first sentence** of the inbound greeting. On a recorded inbound call of 10 November 2026, Doki opened with: *«Buenas tardes, soy Doki, la asistente personal de IA de Antonio López Garnés. ¿En qué puedo ayudarle?»*
 - **A rules-based post-call notice** to the owner, written without a model and at no model cost.
+
+## Tested in simulation
+
 - **Memory per contact**, implemented and tested in a lab simulation. It has not yet been shown on a recorded real call.
 
 ## In progress, or shown only as a simulation
 
 - **The owner app** (an installable PWA) with live call cards and mid-call questions. The mid-call card in the demo video is scripted. The app and its backend exist; they are not yet driving the live call engine.
 - **Moving inbound calls fully to a cloud VM.** A rehearsal of that cutover is still pending. This repository does not claim that inbound service already runs unattended in the cloud.
-- **Mid-call reasoning in parallel**, so Doki can keep listening while a reasoning model looks something up, then **revalidate the context** before it speaks. This is designed and measured in a small text simulation. It is **not** applied on the live call path, where the supervisor consult is still blocking.
+- **Mid-call reasoning in parallel**, so Doki can keep listening while a reasoning model looks something up, then **revalidate the context** before it speaks. This design is under evaluation and is **not** applied on the live call path, where the supervisor consult is still blocking. No timing or success-rate figures are claimed yet.
 - **End-to-end HD audio (G.722).** xAI's SIP interface documents G.711 μ-law, G.711 A-law and G.722. The current trunk is documented for G.711 (and other narrowband codecs). This project does not claim HD calls today.
 
 ## Demo
@@ -59,7 +62,7 @@ flowchart LR
 
 1. A caller reaches the +34 number. The SIP trunk delivers the call to xAI's SIP interface for Grok Voice.
 2. xAI sends a **signed** `realtime.call.incoming` webhook. Doki attaches a Grok realtime voice session to that call over a WebSocket and speaks with the caller.
-3. For questions that need more than a spoken reply, Doki can consult an xAI reasoning model. **Today that consult blocks the turn.** A proposed design (see below) would run it in the background, keep listening, and only speak the result after a context guard has checked that the caller has not moved on.
+3. For questions that need more than a spoken reply, Doki can consult an xAI reasoning model. **Today that consult blocks the turn.** A proposed design (see below) would run it in the background, keep listening, wait until the line is quiet, and only then speak the result if a context guard finds that the question is still relevant.
 4. After the call, a small rules-based watcher writes a text notice for the owner — duration, turn counts, a reference — without calling a model.
 5. The owner PWA is meant to show the live call, mid-call questions, history, contacts and memory. That path is still being connected.
 
@@ -69,12 +72,14 @@ A slightly longer description, including codecs and the owner app, is in [docs/a
 
 **Realtime voice over SIP, with G.711 as the working codec.** Doki uses xAI's Direct SIP interface rather than a custom media server. Official xAI documentation lists G.711 μ-law, G.711 A-law and G.722, and does not list Opus. The current trunk documents G.711 A-law and μ-law (and G.729, GSM and Speex). Calls today are therefore described as ordinary telephony audio, not as end-to-end HD.
 
-**A reasoning supervisor, with a context guard before the answer is spoken.** The essential product requirement is that Doki can think and look something up *while it is still listening*. If the caller changes the subject or already resolves the question, a late answer must not be read out. A 5 December 2026 study measured a proposed design, on a text bench, not on a live SIP call:
+**A reasoning supervisor, with a context guard before the answer is spoken.** The essential product requirement is that Doki can think and look something up *while it is still listening*. If the caller changes the subject or already resolves the question, a late answer must not be read out. A proposed design, still under evaluation and not applied on the live path, is:
 
-- Immediate short bridge phrase, consult in a background task, then a **guard**: take the original question, the result, and the latest caller turn; speak one sentence only if the result is still relevant; otherwise stay silent about it.
-- A bare `role=system` item did not trigger a realtime response in that bench, so the guard is injected as a tagged user item. That is an API behavior to be treated carefully, not a trick to hide from the caller.
-- With a synthetic five-second consult (N = 3): the next spoken turn was about 0.6–1.1 s with the parallel design, versus about 6 s when the live path blocked; time to the conclusion was about 7 s versus about 10 s. With the guard, a stale result was not spoken on a topic change (3/3) or after the caller had already resolved it (3/3). Without the guard, those checks failed or were unreliable.
-- This design is **not in production**. An illustrative sketch is in [`examples/context_guard.py`](examples/context_guard.py).
+- Speak a short bridge phrase immediately, and run the consult in the background while the session keeps listening.
+- When the result arrives, wait until nobody is talking, then apply a **context guard**: speak one sentence only if the original question is still relevant; otherwise stay silent about the stale result. If the call has ended, the consult is cancelled and nothing is spoken.
+- The guard runs as response instructions, never as a caller turn.
+- Only one consult is in flight at a time; a newer one cancels the previous.
+
+No timing or success-rate figures are claimed for this design yet. An illustrative sketch is in [`examples/context_guard.py`](examples/context_guard.py).
 
 **The owner stays in the loop for commitments.** When a caller asks Doki to book or confirm something, the intended path is a mid-call card with a short deadline (25 seconds in the app contract) and a safe fallback if the owner does not answer in time — never confirm, never invent. The card in the demo video is scripted; the live engine is not yet wired to the app.
 
@@ -113,7 +118,6 @@ Every number below is copied from a sanitized extract in [`evidence/`](evidence/
 | 1.015 s WebSocket / 1.02 s RTP | Median latency fields stored on the outbound echo-test call | A single call (n = 1), to an automated echo line | same |
 | 21 s, two turns each side | Real rules-based notice of 19 November 2026 | The spoken summary next to it in the video is simulated | [evidence/postcall_notice_20261119.md](evidence/postcall_notice_20261119.md) |
 | 25 s | Mid-call card deadline in the owner-app contract | The video card is scripted | [evidence/owner_app_card_ttl.md](evidence/owner_app_card_ttl.md) |
-| 0.6–1.1 s vs ~6 s; ~7 s vs ~10 s; guard 3/3 | Parallel-consult text bench, 5 December 2026, N = 3 | Not applied on the live path | [evidence/parallel_consult_20261205.md](evidence/parallel_consult_20261205.md) |
 
 A fuller status table is in [docs/status-and-sources.md](docs/status-and-sources.md).
 
