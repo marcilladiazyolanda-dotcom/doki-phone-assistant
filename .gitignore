@@ -1,0 +1,29 @@
+# Local and secret material — nothing like this belongs in this repository
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+secrets/
+.doki/
+
+# Python / Node
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+dist/
+build/
+.cache/
+.next/
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
