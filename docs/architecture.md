@@ -58,7 +58,7 @@ An illustrative sketch is in [`../examples/context_guard.py`](../examples/contex
 
 ## Memory and notices
 
-Contact memory is a per-contact record (name, recent requests, notes the owner has allowed Doki to keep). It is implemented and has been exercised in a lab simulation. There is not yet a published real-call recording that shows it in use.
+What has been shown so far is recognition of a saved contact (a lookup of a known name), implemented and exercised in a lab simulation. That is not a claim of a retained conversational history, and there is not yet a published real-call recording that shows it in use.
 
 After hang-up, a rules-based watcher writes a short owner notice (for example duration, how the call ended, turn counts, a reference). That path does not call a model and does not incur model cost. A fuller transcript and audio, when they are kept, stay in protected local storage and are not part of this repository.
 

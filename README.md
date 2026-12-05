@@ -2,6 +2,8 @@
 
 Doki is an AI phone assistant built by Antonio López Garnés. It answers and places real phone calls on a Spanish (+34) number, speaking Spanish with [Grok realtime voice](https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech/sip) over SIP.
 
+Doki runs on the xAI API end to end — Grok realtime voice and Grok reasoning models — and is being developed by a team of Grok Bot agents (engineering, QA, operations, review), all within one X unified subscription. The Spanish (+34) number is provided by a telephony carrier; that carrier is not part of xAI.
+
 This repository is a **public presentation** of the project for the Grok for Builders application. It is not the production codebase. It contains documentation, a few sanitized illustrative examples, and sourced figures. It does not contain credentials, phone numbers, call recordings, or deployable services.
 
 ## The problem
@@ -18,7 +20,8 @@ Doki is built to take those calls in the owner's name, stay within what it is al
 
 ## Tested in simulation
 
-- **Memory per contact**, implemented and tested in a lab simulation. It has not yet been shown on a recorded real call.
+- **Recognition of a saved contact**, implemented and tested in a lab simulation. This is contact lookup, not a retained conversational history, and it has not yet been shown on a recorded real call.
+- **A two-sided simulated call with the live voice engine**, in natural order: Doki greets first (the same opening used in production), a fictional synthetic caller leaves a message, and Doki replies. This is labeled as a simulation and is not a real telephone call.
 
 ## In progress, or shown only as a simulation
 
@@ -31,17 +34,15 @@ Doki is built to take those calls in the owner's name, stay within what it is al
 
 A short product video accompanies the Grok for Builders application. Every scene is labeled on screen as a real recording or as a simulation.
 
-**Video:** _[link to be added]_
+**Video:** [Doki in action (57 s)](https://github.com/marcilladiazyolanda-dotcom/doki-phone-assistant/blob/main/media/doki_in_action.mp4)
 
 What the video shows, in order:
 
 1. **Real call, recorded voice** (10 November 2026) — inbound greeting, AI disclosure in the first sentence. The owner's full name is spoken, as in the recording. The phone number is masked.
-2. **Real call, recorded voice** (10 November 2026) — outbound test call to an automated echo-test line, on the same +34 number.
-3. **Simulated, synthesized voice** — Doki greets a fictional known contact by name and takes a callback request. Lab text from 1 December 2026, voices synthesized.
+2. **Simulated call · live Doki voice engine · synthetic caller** — a two-sided lab simulation in natural order: Doki picks up and greets with the same opening used in production, a fictional caller leaves a message, and Doki replies. This is not a real telephone call. (A real outbound test call on the same +34 number still exists as evidence; it is not the scene shown here.)
+3. **Simulated, synthesized voice** — Doki greets a fictional saved contact by name and takes a callback request. Lab text from 1 December 2026, voices synthesized. This shows contact lookup, not a retained conversational history, and it has not yet been shown on a real call.
 4. **Simulated, synthesized voice, in progress** — a clinic offers two slots; the owner picks one on a scripted app card; Doki confirms. This is not a live booking.
-5. **Real + simulated** — a real rules-based text notice (19 November 2026, no model) next to a simulated spoken summary of the scripted clinic appointment.
-
-Until the public URL is added, treat the line above as a placeholder.
+5. **After the call, one screen at a time** — a real rules-based text notice (19 November 2026, no model), then a simulated spoken summary of the scripted clinic appointment.
 
 ## How it works
 
@@ -54,7 +55,7 @@ flowchart LR
   Voice --> Doki
   Doki -.->|optional mid-call consult| Reason[xAI reasoning model]
   Reason -.-> Doki
-  Doki --> Mem[(Contact memory)]
+  Doki --> Mem[(Saved contact lookup)]
   Doki --> Notice[Rules-based owner notice]
   App[Owner PWA] -.->|in progress| Doki
   Notice -.-> App
@@ -64,7 +65,7 @@ flowchart LR
 2. xAI sends a **signed** `realtime.call.incoming` webhook. Doki attaches a Grok realtime voice session to that call over a WebSocket and speaks with the caller.
 3. For questions that need more than a spoken reply, Doki can consult an xAI reasoning model. **Today that consult blocks the turn.** A proposed design (see below) would run it in the background, keep listening, wait until the line is quiet, and only then speak the result if a context guard finds that the question is still relevant.
 4. After the call, a small rules-based watcher writes a text notice for the owner — duration, turn counts, a reference — without calling a model.
-5. The owner PWA is meant to show the live call, mid-call questions, history, contacts and memory. That path is still being connected.
+5. The owner PWA is meant to show the live call, mid-call questions, history, contacts and saved-contact lookup. That path is still being connected.
 
 A slightly longer description, including codecs and the owner app, is in [docs/architecture.md](docs/architecture.md).
 
@@ -92,7 +93,7 @@ No timing or success-rate figures are claimed for this design yet. An illustrati
 | Mid-call reasoning | An xAI reasoning model, used as a supervisor |
 | Call session and notices | Python, asyncio |
 | Owner app | TypeScript, an installable PWA (mock data today; live transport designed, not yet driving calls) |
-| Memory | Per-contact records, tested in lab |
+| Saved contact | Recognition of a saved contact, tested in lab (not a retained conversational history) |
 
 ## Security and privacy
 

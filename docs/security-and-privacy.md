@@ -30,7 +30,7 @@ When a fuller transcript or recording is kept for the owner, it stays in protect
 
 Doki is meant to act in the owner's name, not as a free agent. Commitments (accepting an appointment, confirming a time) are intended to go through a mid-call question to the owner, with a short deadline and a fallback that does not confirm or invent. That owner-app path is still in progress.
 
-Contact memory should only keep what is useful and allowed: a name, a recent request, notes the owner has accepted. This presentation does not publish any real contact memory.
+If contact records are kept, they should only include what is useful and allowed: a name, a recent request, notes the owner has accepted. What has been shown so far is recognition of a saved contact in a lab simulation, not a retained conversational history and not a real call. This presentation does not publish any real contact records.
 
 ## This repository
 

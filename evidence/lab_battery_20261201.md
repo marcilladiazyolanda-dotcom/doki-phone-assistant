@@ -33,6 +33,6 @@ Time to first model output (n = 72):
 - p95: 1.265 s
 - max: 6.688 s
 
-Contact memory, as used in the demo, comes from a labeled lab scene in this period (a fictional contact, synthesized voices). That scene is a simulation. It is not a recording of a real call.
+Recognition of a saved contact, as used in the demo, comes from a labeled lab scene in this period (a fictional contact, synthesized voices). That scene is a simulation of contact lookup, not a retained conversational history, and it is not a recording of a real call.
 
 Origin results SHA-256 (file kept outside this repository): `f043951ae1d204fc70c8746ec5111ffa85dd7c7d240fdd6edee02eb33e04adb0`.

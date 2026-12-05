@@ -16,7 +16,8 @@ Derived on 5 December 2026 from hashed working copies used to build the Grok for
 
 | Claim | Status | Source in this repository |
 | --- | --- | --- |
-| Memory per contact, implemented and tested in simulation | Lab scene in the demo, from a 1 December 2026 text run; not shown on a real call, and not listed as already working | [evidence/lab_battery_20261201.md](../evidence/lab_battery_20261201.md), [evidence/application_text.md](../evidence/application_text.md) |
+| Recognition of a saved contact, implemented and tested in simulation | Lab scene in the demo, from a 1 December 2026 text run; contact lookup, not a retained conversational history; not shown on a real call, and not listed as already working | [evidence/lab_battery_20261201.md](../evidence/lab_battery_20261201.md), [evidence/application_text.md](../evidence/application_text.md) |
+| Two-sided simulated call with the live voice engine, in natural order | Labeled lab scene in the demo (synthetic caller, production greeting and voice); not a real telephone call | [evidence/application_text.md](../evidence/application_text.md) |
 
 ## In progress, proposed, or simulated
 
